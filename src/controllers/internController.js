@@ -345,9 +345,10 @@ exports.resetPassword = catchAsync(async (req, res) => {
   });
 });
 
-exports.deleteIntern = catchAsync(async (req, res) => {
-  await internService.deleteIntern(req.params.id);
-  res.status(204).json({ message: "Intern deleted successfully" });
+// Физического удаления нет: оно стирало интерна вместе с уроками без возможности
+// вернуть. Маршрут оставлен, чтобы старые вкладки админки получили понятный ответ.
+exports.deleteIntern = catchAsync(async () => {
+  throw new AppError("Удаление стажёров отключено — используйте архивацию", 405);
 });
 
 exports.rateIntern = catchAsync(async (req, res) => {

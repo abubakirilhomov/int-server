@@ -876,11 +876,6 @@ class InternService {
         };
     }
 
-    async deleteIntern(id) {
-        await Lesson.deleteMany({ intern: id });
-        await Intern.findByIdAndDelete(id);
-    }
-
     async rateIntern(mentorId, lessonId, stars, feedback, violations = []) {
         // Validation for lessonId before usage
         if (!lessonId) {
